@@ -29,7 +29,7 @@ Consideremos o caso simples da previsão do preço das casas.Por simplicidade co
 
 Queremos ajustar um modelo de regressão linear (linha preta no gráfico) a estes dados de forma a que possamos depois saber,por exemplo, qual o preço de uma casa com 1200 sqft
 
-![img.png](../images/img.png)
+![img.png](images/img.png)
 
 Consideremos os seguintes vectores:
 
@@ -61,7 +61,7 @@ Vamos usar ($x^{(i)}$, $y^{(i)}$) para referir o exemplo de treino $i$
 
 ### A função modelo
 
-![img_1.png](../images/img_1.png)
+![img_1.png](images/img_1.png)
 
 A função modelo para a regressão linear (que é uma função que mapeia valores de $x$ para $y$) é representada como:
 
@@ -125,7 +125,7 @@ Vamos continuar com os mesmos dados:
 
 ### Calcular o Custo
 
-![img_2.png](../images/img_2.png)
+![img_2.png](images/img_2.png)
 
 Neste contexto o custo é uma medida de quão bem o nosso modelo se está a comportar na previsão do preço das casas dados os seus tamanhos. No fundo é uma medida que nos permite avaliar se o nosso modelo está a fazer boas ou más previsões de preços.
 A equação para o custo, com uma variável é
@@ -140,7 +140,7 @@ $$f_{w,b}(x^{(i)}) = wx^{(i)} + b \tag{2}$$
 - $(f_{w,b}(x^{(i)}) -y^{(i)})^2$ é o quadrado da diferença entre o valor alvo e a previsão
 - Estas diferenças são somadas sobre todos os  $m$ exemplos e divididos por `2m` para produzir o custo  $J(w,b)$.
 
-![img_3.png](../images/img_3.png)
+![img_3.png](images/img_3.png)
 
 O custo calcula-se iterando sobre os exemplos.
 
@@ -175,11 +175,11 @@ O custo calcula-se iterando sobre os exemplos.
 ```
 **Resumo:**
 
-![img_4.png](../images/img_4.png)
+![img_4.png](images/img_4.png)
 
 ### 3. Gradiente Descendente
 
-![img_5.png](../images/img_5.png)
+![img_5.png](images/img_5.png)
 
 ### Objectivo
 
@@ -201,7 +201,7 @@ public static double computeCost(final DLVector x, final DLVector y, final doubl
 ```
 
 ### Gradiente Descendente
-![img_6.png](../images/img_6.png)
+![img_6.png](images/img_6.png)
 
 Até agora desenvolvemos um modelo linear que prevê $f_{w,b}(x^{(i)})$:
 $$f_{w,b}(x^{(i)}) = wx^{(i)} + b \tag{1}$$
@@ -270,7 +270,7 @@ Convenção: Usamos a seguinte notação: $\frac{\partial J(w,b)}{\partial b}$  
 ### Gradiente Descendente
 Agora que os gradientes já podem ser calculados, precisamos de uma última função para calcular o gradiente:
 
-![img7.png](../images/img_7.png)
+![img7.png](images/img_7.png)
 
 ```java
     /**
@@ -354,7 +354,7 @@ Utilizando o histórico do custo,
         LOG.info("\n" + tableGenerator.generateTable(headerList, dataList));
 ```
 
-![img.png](../images/img_8.png)
+![img.png](images/img_8.png)
 
 Com estes dados podemos constatar que o custo começa elevado mas rapidamente decai
 
@@ -363,7 +363,7 @@ Com estes dados podemos constatar que o custo começa elevado mas rapidamente de
 Ver graficamente o custo vs iterações é dos melhores indicadores do progresso do gradiente descendente:
 - O custo deve sempre diminuir entre épocas sucessivas. Se isto não acontecer é porque muito provavelmente há um erro.
 
-- ![img.png](../../images/img_9.png)
+- ![img.png](images/img_9.png)
 
 ### Previsões
 
@@ -401,7 +401,7 @@ final int iterations = 10;
 final double tmp_alpha = 8.0e-1;
 ```
 
-![img.png](../images/img_10.png)
+![img.png](images/img_10.png)
 
 Claramente o custo está a aumentar. Isto é um indicador que a taxa de aprendizagem é muito grande e a solução está a divergir.
 
